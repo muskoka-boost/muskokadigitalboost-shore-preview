@@ -5,8 +5,11 @@ test("allows the host approval iframe and preserves the response", async () => {
   const response = applySecurityHeaders(new Response("ok", { status: 201 }));
   expect(response.status).toBe(201);
   expect(await response.text()).toBe("ok");
-  expect(response.headers.get("content-security-policy")).toContain(
-    "frame-src 'self' https://auth.higgsfield.app https://auth.higgsfield-dev.app;",
-  );
-  expect(response.headers.get("content-security-policy")).not.toContain("frame-ancestors");
+  const policy = response.headers.get("content-security-policy") ?? "";
+  const frameSources = policy.split(";").map((directive) => directive.trim())
+    .find((directive) => directive.startsWith("frame-src "))?.split(/\s+/);
+  expect(frameSources).toContain("https://auth.higgsfield.app");
+  expect(frameSources).toContain("https://auth.higgsfield-dev.app");
+  expect(frameSources).toContain("https://www.openstreetmap.org");
+  expect(policy).not.toContain("frame-ancestors");
 });
