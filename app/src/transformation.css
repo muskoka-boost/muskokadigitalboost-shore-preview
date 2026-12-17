@@ -1,0 +1,306 @@
+#transformation {
+  margin-top: clamp(48px, 7vw, 100px);
+  padding-top: clamp(32px, 5vw, 72px);
+  border-top: var(--line);
+  scroll-margin-top: 88px;
+}
+.compareIntro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 36px;
+  margin-bottom: 28px;
+}
+.compareIntro small {
+  font:
+    500 12px/1.5 "Geist Mono Variable",
+    monospace;
+  text-transform: uppercase;
+  color: var(--mist);
+  letter-spacing: 0.08em;
+}
+#transformation h3 {
+  color: var(--paper);
+  font-size: clamp(31px, 4vw, 60px);
+  line-height: 1.06;
+  margin: 14px 0 0;
+  max-width: 19ch;
+  text-wrap: balance;
+}
+#compare-guide {
+  max-width: 38ch;
+  margin: 0;
+}
+.compareFrame {
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: 2.08;
+  container-type: inline-size;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  border-radius: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: 1px solid #ffffff45;
+}
+.compareFrame > * {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.compareFrame img {
+  display: block;
+  object-fit: cover;
+}
+.coveAfter {
+  color: #fff;
+  background: #14241e;
+  font:
+    500 1.35cqw/1.4 Arial,
+    sans-serif;
+}
+.coveAfter img,
+.coveAfter:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.coveAfter {
+  isolation: isolate;
+}
+.coveAfter:after {
+  content: "";
+  background:
+    linear-gradient(90deg, #08170fbb, transparent 90%),
+    linear-gradient(#06171199, transparent 35%, #06171188);
+}
+.coveNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2cqw 5cqw;
+  border-bottom: 1px solid #ffffff55;
+}
+.coveNav b {
+  font:
+    italic 3cqw Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.coveNav em {
+  font-style: normal;
+  padding: 0.65em 1.2em;
+  border: 1px solid #fff9;
+  border-radius: 30px;
+}
+.covePitch {
+  position: absolute;
+  left: 5cqw;
+  bottom: 5cqw;
+  display: grid;
+  justify-items: start;
+  gap: 1.65cqw;
+}
+.covePitch small {
+  font-size: 1.12cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+.covePitch strong {
+  font:
+    400 6.25cqw/0.98 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.covePitch b {
+  background: #fff7e6;
+  color: #13231b;
+  font-weight: 600;
+  padding: 1em 1.6em;
+  border-radius: 32px;
+}
+.coveBefore {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  background: #e4e9e8;
+  color: #222;
+  font:
+    400 1.55cqw/1.5 Arial,
+    sans-serif;
+  text-align: center;
+}
+.coveBefore > div {
+  background: #254567;
+  color: white;
+  font:
+    bold 3cqw/1.25 Georgia,
+    serif;
+  padding: 1.8cqw;
+}
+.coveBefore > span {
+  display: block;
+  background: #bed1df;
+  color: #163b67;
+  padding: 1cqw;
+  text-decoration: underline;
+}
+.coveBefore section {
+  display: flow-root;
+  text-align: left;
+  background: white;
+  width: 86%;
+  margin: 3.5cqw auto;
+  padding: 3cqw;
+  border: 1px solid #a6b4bf;
+}
+.coveBefore img {
+  width: 46%;
+  aspect-ratio: 1.42;
+  float: right;
+  margin: 0 0 1cqw 3cqw;
+  border: 4px solid #ddd;
+}
+.coveBefore strong {
+  display: block;
+  color: #254567;
+  font:
+    bold 2.25cqw Georgia,
+    serif;
+  margin-bottom: 1.6cqw;
+}
+.coveBefore u {
+  display: block;
+  margin-top: 2cqw;
+  color: #164a97;
+}
+.compareLine:before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  width: 3px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 8px #0008;
+}
+.compareLine span {
+  position: absolute;
+  top: 50%;
+  left: clamp(26px, var(--split), 100% - 26px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: white;
+  color: #0c1212;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font: 500 24px/1 Arial;
+  letter-spacing: -2px;
+  box-shadow: 0 3px 24px #0005;
+}
+.compareButtons {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+  align-items: center;
+}
+.compareButtons button {
+  background: transparent;
+  color: #c8d2cf;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.compareButtons button[aria-pressed="true"] {
+  background: #243730;
+  color: white;
+  border-color: #ffffff42;
+}
+.compareButtons button:hover {
+  color: white;
+  border-color: #ffffff60;
+}
+#transformation .compareNote {
+  max-width: 66ch;
+  margin: 20px auto 0;
+  text-align: center;
+}
+@media (max-width: 850px) {
+  .compareIntro {
+    display: block;
+    margin-bottom: 22px;
+  }
+  #compare-guide {
+    margin-top: 16px;
+    max-width: 55ch;
+  }
+}
+@media (max-width: 680px) {
+  .compareFrame {
+    aspect-ratio: 0.87;
+  }
+  .coveNav {
+    padding: 5cqw 6cqw;
+    font-size: 3cqw;
+  }
+  .coveNav b {
+    font-size: 6.7cqw;
+  }
+  .coveNav span {
+    display: none;
+  }
+  .covePitch {
+    left: 6cqw;
+    bottom: 10cqw;
+    gap: 4.3cqw;
+    font-size: 3.5cqw;
+  }
+  .covePitch small {
+    font-size: 2.9cqw;
+  }
+  .covePitch strong {
+    font-size: 11.7cqw;
+  }
+  .coveAfter img {
+    object-position: 58% center;
+  }
+  .coveBefore {
+    font-size: 3.6cqw;
+  }
+  .coveBefore > div {
+    font-size: 5.6cqw;
+    padding: 4.5cqw 0;
+  }
+  .coveBefore > span {
+    padding: 2.7cqw;
+  }
+  .coveBefore section {
+    padding: 4cqw;
+    width: 91%;
+    margin: 5cqw auto;
+  }
+  .coveBefore img {
+    float: none;
+    width: 100%;
+    aspect-ratio: 2.55;
+    margin: 0 0 4cqw;
+  }
+  .coveBefore strong {
+    font-size: 4.85cqw;
+  }
+  .compareButtons button {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .compareIntro small {
+    font-size: 11px;
+  }
+  .compareLine span {
+    width: 44px;
+    height: 44px;
+  }
+}

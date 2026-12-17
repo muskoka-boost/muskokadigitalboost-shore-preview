@@ -1,0 +1,333 @@
+.studioDeck {
+  --gold: #f4eee2;
+  background: #141f1d;
+  border: var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 36px 0 28px;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+}
+.studioDeck .stage {
+  grid-row: 1/3;
+  align-self: stretch;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 47% 35%, #708678, #30483f 62%, #192f2c);
+  touch-action: pan-y pinch-zoom;
+  min-height: clamp(360px, 37vw, 540px);
+  transition: background-color 0.5s;
+}
+.studioDeck.mode1 .stage {
+  background: radial-gradient(ellipse at 60% 30%, #e7dcc9, #887f6b);
+}
+.studioDeck.mode2 .stage {
+  background: radial-gradient(ellipse, #43605d, #0a1518);
+}
+.studioDeck .layers,
+.studioDeck .plate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+.studioDeck .plate {
+  margin: auto;
+  width: 50%;
+  height: 79%;
+  inset: 0;
+  transform: translateX(var(--dx)) rotate(var(--rot));
+  transform-origin: center 85%;
+}
+.studioDeck .plate :is(img, video) {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 16px 35px #050d0e66;
+  outline: 1px solid #ffffff30;
+  position: absolute;
+}
+.studioDeck .pos0 {
+  --dx: -55%;
+  --rot: -10deg;
+  filter: brightness(0.77);
+}
+.studioDeck .pos1 {
+  --dx: 0%;
+  --rot: 0deg;
+  z-index: 1;
+}
+.studioDeck .pos2 {
+  --dx: 55%;
+  --rot: 10deg;
+  filter: brightness(0.77);
+}
+.mode0 .plate {
+  width: 68%;
+}
+.mode0 .pos0 {
+  --dx: -28%;
+  --rot: -8deg;
+}
+.mode0 .pos2 {
+  --dx: 28%;
+  --rot: 8deg;
+}
+.mode0 .pos1 {
+  top: 12%;
+}
+.mode0 :is(.pos0, .pos2) {
+  bottom: 15%;
+}
+.mode1 .plate {
+  width: 39%;
+}
+.mode2 .plate {
+  width: 34%;
+}
+.mode2 .pos0 {
+  --dx: -77%;
+}
+.mode2 .pos2 {
+  --dx: 77%;
+}
+.studioDeck .deckText,
+.studioDeck .deckBar {
+  padding-inline: clamp(20px, 3vw, 48px);
+}
+.studioDeck .deckText {
+  grid-row: 1;
+  grid-column: 2;
+  padding-block: 36px 12px;
+}
+.studioDeck small {
+  color: var(--mist);
+  font:
+    500 11px/1.5 "Geist Mono Variable",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#work .studioDeck h3 {
+  color: var(--gold);
+  font-size: clamp(28px, 3vw, 46px);
+  margin: 12px 0;
+}
+#work .studioDeck p {
+  font-size: 16px;
+  margin: 0 0 12px;
+  line-height: 1.55;
+  min-height: 4.65em;
+}
+.studioDeck button {
+  color: white;
+  background: none;
+  border: 0;
+  min-height: 44px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.studioDeck .deckText button {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: #ffffff66;
+}
+.studioDeck .deckBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 28px;
+  grid-column: 2;
+}
+.studioDeck .deckBar > button {
+  border-radius: 50%;
+  border: var(--line);
+  flex: 0 0 44px;
+  font-size: 20px;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.studioDeck .deckBar > button:first-child {
+  font-size: 14px;
+}
+.studioDeck .deckBar > button:hover {
+  background: var(--gold);
+  color: #13201c;
+}
+.studioDeck .deckTrack {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  margin-inline: 4px;
+}
+.studioDeck .deckTrack button {
+  flex: 1;
+  min-width: 32px;
+  font-size: 12px;
+  position: relative;
+  color: #bacac3;
+}
+.studioDeck .deckTrack button[aria-pressed="true"] {
+  color: #fff;
+}
+.studioDeck .deckTrack button:before,
+.studioDeck .deckTrack i {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 2px;
+  background: #ffffff35;
+}
+.studioDeck .deckTrack button[aria-pressed="false"] i {
+  display: none;
+}
+.studioDeck .deckTrack i {
+  background: var(--gold);
+  transform-origin: left;
+}
+#work > .tabs {
+  scroll-margin-top: 90px;
+}
+@keyframes fanOut {
+  from {
+    transform: translate3d(0, 12%, 0) rotate(0) scale(0.75);
+  }
+  to {
+    transform: translateX(var(--dx)) rotate(var(--rot));
+  }
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(14px);
+    clip-path: inset(0 0 45% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+@keyframes fillTime {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes screenLift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -3%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studioDeck .layers[data-visible="true"] .plate {
+    animation: fanOut 0.9s var(--ease) both;
+  }
+  .studioDeck .layers[data-visible="true"] .pos1 {
+    animation-duration: 0.65s;
+  }
+  .studioDeck .deckText > div {
+    animation: slideUp 0.55s var(--ease);
+  }
+  .studioDeck[data-run="true"] .deckTrack i {
+    animation: fillTime 7s linear both;
+  }
+  .studioDeck[data-run="true"] .pos1 img {
+    animation: screenLift 3.5s ease-in-out infinite alternate;
+  }
+  #services > .rowlink {
+    position: relative;
+  }
+  #services > .rowlink:before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--mist);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease);
+  }
+  #services > .rowlink:is(:hover, :focus-visible):before {
+    transform: scaleX(1);
+  }
+  #services > .rowlink:is(:hover, :focus-visible) .serviceArrow {
+    transform: rotate(45deg);
+  }
+
+  #pricing .pricingGrid article {
+    transition:
+      transform 0.4s var(--ease),
+      border-color 0.4s;
+  }
+  @media (hover: hover) {
+    #pricing .pricingGrid article:hover {
+      transform: translateY(-7px);
+      border-color: var(--mist);
+    }
+  }
+}
+@media (max-width: 1080px) {
+  .studioDeck {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .studioDeck .deckBar {
+    padding-inline: 14px;
+    gap: 5px;
+  }
+}
+@media (max-width: 900px) {
+  .studioDeck {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 24px;
+  }
+  .studioDeck .stage {
+    min-height: 0;
+    aspect-ratio: 1.38;
+  }
+  .studioDeck .deckBar {
+    padding: 14px 14px 0;
+  }
+  .studioDeck .deckText {
+    padding: 20px;
+  }
+  .studioDeck .deckTrack {
+    margin-inline: 6px;
+  }
+  #work .studioDeck p {
+    margin-bottom: 4px;
+  }
+  #work .studioDeck h3 {
+    margin: 8px 0;
+  }
+  .studioDeck .plate :is(img, video) {
+    border-radius: 6px;
+  }
+}
+@media (max-width: 350px) {
+  .studioDeck .deckBar {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  .studioDeck .deckTrack {
+    margin: 0;
+  }
+  .studioDeck .deckText {
+    padding: 16px;
+  }
+}

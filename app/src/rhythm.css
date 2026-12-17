@@ -1,0 +1,279 @@
+#main-content.mdb {
+  --ease: cubic-bezier(0.22, 0.72, 0.22, 1);
+  --section: clamp(54px, 6vw, 96px);
+  --caption: #d6dfdb;
+}
+#main-content .block:not(.secondaryTools):not(:has(> .u)) {
+  padding-block: var(--section);
+}
+#main-content .block:has(> .u) {
+  padding-block: 0;
+  display: flow-root;
+}
+#main-content .block > .u {
+  margin-block: var(--section);
+}
+#main-content .block > h2 {
+  font-size: clamp(36px, 4.65vw, 72px);
+  max-width: 22ch;
+  line-height: 1.075;
+  letter-spacing: -0.048em;
+  margin: 0 0 24px;
+}
+#main-content .u > h3,
+#work .demoSuite h3 {
+  font-size: clamp(29px, 3.45vw, 54px);
+  line-height: 1.09;
+  letter-spacing: -0.04em;
+  margin: 10px 0 24px;
+  text-wrap: balance;
+}
+#main-content .block > small {
+  margin-bottom: 14px;
+}
+#main-content
+  :is(
+    #services .serviceIntro,
+    .pricingGrid ul,
+    .priceNote,
+    .searchDisclaimer,
+    .returnCalc > p,
+    .projectActions,
+    .proofStrip a,
+    .processGrid p
+  ) {
+  color: var(--caption);
+}
+#main-content .proofStrip {
+  position: relative;
+  z-index: 2;
+  background: #111d1b;
+  padding-block: 22px;
+}
+#main-content #work {
+  padding-top: clamp(40px, 4vw, 68px);
+}
+#work .u.showroom {
+  margin: 24px 0 12px;
+}
+#work .reelChoice {
+  padding: 8px 0 12px;
+  border: 0;
+  border-bottom: var(--line);
+}
+#work .reelChoice summary {
+  font-size: 17px;
+  color: var(--mist);
+  font-weight: 480;
+}
+#work .reelChoice .studioDeck {
+  margin: 18px 0;
+}
+#work > .tabs {
+  margin-block: 22px 32px;
+  scroll-margin-top: 6px;
+}
+#work .demoSuite {
+  border-top: var(--line);
+  margin-top: var(--section);
+  padding-top: clamp(32px, 4vw, 60px);
+}
+#work .demoSuite nav {
+  display: flex;
+  gap: clamp(16px, 3vw, 40px);
+  margin-bottom: 25px;
+  align-items: center;
+  border-bottom: var(--line);
+}
+.demoSuite nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  color: #c4d2cc;
+  font-size: 16px;
+  border-bottom: 2px solid transparent;
+}
+.demoSuite:not(:has(#seo-demo:target, #booking-flow:target)) nav a:first-child,
+.demoSuite:has(#seo-demo:target) nav a:nth-child(2),
+.demoSuite:has(#booking-flow:target) nav a:last-child {
+  border-color: var(--paper);
+  color: white;
+}
+#work .demoSuite > section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  scroll-margin-top: 83px;
+}
+@supports selector(:has(*)) {
+  .demoSuite > section:not(:first-of-type):not(:target),
+  .demoSuite:has(#seo-demo:target, #booking-flow:target) > section:first-of-type {
+    display: none;
+  }
+}
+#main-content .demoSuite .searchDisclaimer {
+  font-size: 15px;
+  line-height: 1.55;
+}
+#main-content .uCaption h3 {
+  line-height: 1.15;
+}
+#main-content .orbit button {
+  transition:
+    transform 0.56s var(--ease),
+    filter 0.28s,
+    width 0.56s var(--ease);
+}
+#main-content .device {
+  transition-duration: 0.65s;
+}
+#main-content .screen > * {
+  transition-duration: 0.62s;
+}
+#main-content #pricing .pricingGrid {
+  margin-bottom: 34px;
+}
+#main-content footer.block {
+  padding-block: 36px;
+}
+#main-content footer > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+#main-content .scroll-scrub__stage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/mdb-work/logo.webp") center/ min(29vw, 250px) auto no-repeat;
+  opacity: clamp(0, calc((var(--ss-progress) - 0.76) * 5), 1);
+  z-index: 3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #main-content .scroll-scrub .scroll-scrub__copy:not(:focus-within) {
+    opacity: clamp(0, calc(3.8 - var(--ss-progress) * 5.6), 1);
+    translate: 0 calc(-24px * var(--ss-progress));
+  }
+  #main-content .scroll-scrub .scroll-scrub__chapter-pin:has(.scroll-scrub__copy) {
+    background:
+      linear-gradient(90deg, #06100bd6, transparent 89%),
+      linear-gradient(0deg, #06100f48, transparent 60%);
+  }
+  #main-content .scroll-scrub:after {
+    height: 96dvh;
+  }
+  #main-content .proofStrip {
+    margin-top: -12dvh;
+    border-radius: 18px 18px 0 0;
+  }
+  #work .gallery article.unfold:not(:focus-within) > a:first-child {
+    animation-duration: 0.64s;
+  }
+  #work .gallery article.unfold:not(:focus-within) > a:first-child img {
+    animation-duration: 0.82s;
+  }
+  #work .gallery article.unfold > a:first-child:after {
+    animation: none;
+    background: none;
+  }
+  #work .gallery article.unfold:not(:focus-within) > div {
+    animation-duration: 0.48s;
+  }
+  @keyframes softLanding {
+    from {
+      translate: 0 12px;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  #work .demoSuite > section:target {
+    animation: softLanding 0.34s var(--ease);
+  }
+  @supports (animation-timeline: view()) {
+    #main-content #work > h2,
+    #main-content .block > h2,
+    #main-content :is(.bench, .relief, .engine, .calcResult, .compareFrame),
+    #main-content #work .studioDeck {
+      animation: softLanding linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+  }
+}
+@media (max-width: 760px) {
+  #main-content.mdb {
+    --section: 44px;
+  }
+  #main-content .block > h2 {
+    font-size: clamp(32px, 8.8vw, 46px);
+    margin-bottom: 18px;
+  }
+  #main-content .scroll-scrub .scroll-scrub__chapter-pin:has(.scroll-scrub__copy) {
+    background: linear-gradient(180deg, #06100f18, #06100fc4 59%, #0c1212de);
+  }
+  #main-content .proofStrip {
+    padding-block: 16px;
+  }
+  #main-content .proofStrip a {
+    display: none;
+  }
+  #main-content .proofStrip p {
+    font-size: 14px;
+  }
+  #work .demoSuite nav {
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  #work .demoSuite nav a {
+    font-size: 14px;
+  }
+  #work .reelChoice summary {
+    font-size: 15px;
+  }
+  #main-content #pricing .pricingGrid {
+    gap: 14px;
+    margin: 20px 0 26px;
+  }
+  #main-content #pricing .pricingGrid article {
+    padding: 20px;
+  }
+  #main-content #pricing .pricingGrid li {
+    line-height: 1.45;
+    margin: 7px 0;
+  }
+  #main-content #pricing .pricingGrid ul {
+    margin-bottom: 14px;
+  }
+  #main-content #pricing .planPrice {
+    padding-block: 15px;
+  }
+  #main-content #pricing .projectPrice {
+    margin: 24px 0 36px;
+  }
+  #main-content .calcGrid {
+    gap: 18px;
+  }
+  #main-content .calcGrid input {
+    min-height: 44px;
+  }
+  #main-content .block .contactIntro p {
+    margin-block: 12px;
+  }
+  #main-content .processGrid li {
+    padding: 20px 0;
+  }
+  #main-content .processGrid h3 {
+    margin: 10px 0;
+  }
+  #main-content .processGrid p {
+    margin: 8px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-content .scroll-scrub__stage:after {
+    display: none;
+  }
+}

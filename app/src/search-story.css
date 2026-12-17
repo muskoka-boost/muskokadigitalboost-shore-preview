@@ -1,0 +1,341 @@
+.workShortcuts {
+  display: flex;
+  gap: 10px 32px;
+  flex-wrap: wrap;
+}
+.workShortcuts .textLink {
+  margin-top: 0;
+}
+#seo-demo {
+  margin-top: clamp(48px, 7vw, 100px);
+  padding-top: clamp(32px, 5vw, 72px);
+  border-top: var(--line);
+  scroll-margin-top: 12px;
+}
+#seo-demo small {
+  font:
+    500 12px/1.5 "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+#seo-demo h3 {
+  max-width: 22ch;
+  color: var(--paper);
+  font-size: clamp(32px, 4vw, 60px);
+  line-height: 1.06;
+  margin: 14px 0 32px;
+  text-wrap: balance;
+}
+.searchStory {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  background: #14201d;
+  border: var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.searchStage {
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 4vw, 64px);
+  background: radial-gradient(ellipse at top left, #709287, #233d36 72%);
+  min-width: 0;
+}
+.searchWindow {
+  width: min(100%, 480px);
+  min-width: 0;
+  background: #faf9f5;
+  border-radius: 14px;
+  padding: 20px;
+  color: #14221f;
+  box-shadow: 0 22px 50px #091b1740;
+  --row: 102px;
+  --bar: 54px;
+  --pad: 14px;
+}
+.searchQuery {
+  border: 1px solid #bac7c0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 26px;
+  background: white;
+  min-height: var(--bar);
+  font-size: 15px;
+  line-height: 1.2;
+}
+.searchQuery svg {
+  flex: none;
+}
+.searchQuery span:after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  vertical-align: middle;
+  background: #48685d;
+  margin-left: 2px;
+}
+.searchList {
+  margin-top: 12px;
+  display: grid;
+  grid-template-rows: repeat(3, var(--row));
+}
+.searchList > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 9px;
+  padding: 0 var(--pad);
+  line-height: 1.2;
+  background: #faf9f5;
+}
+.searchList span {
+  color: #43534d;
+  font-size: 13px;
+}
+.searchList strong {
+  font-size: clamp(16px, 1.4vw, 20px);
+  letter-spacing: -0.025em;
+  color: #214f78;
+  font-weight: 550;
+}
+.searchList .northpine {
+  background: #dcece1;
+  box-shadow: inset 0 0 0 1px #8eb5a2;
+  z-index: 1;
+}
+.searchList.risen > div {
+  transform: translateY(100%);
+}
+.searchList.risen .northpine {
+  transform: translateY(-200%);
+}
+.searchVisit {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: calc(3 * var(--row) + var(--bar) + 12px);
+}
+.searchVisit img {
+  object-fit: cover;
+  width: 100%;
+  height: calc(var(--row) * 1.35);
+  border-radius: 9px;
+}
+.searchVisit strong {
+  font:
+    500 26px Georgia,
+    serif;
+}
+.searchVisit span {
+  font-size: 14px;
+}
+.searchVisit > div {
+  background: #17362e;
+  color: white;
+  border-radius: 8px;
+  text-align: center;
+  padding: 12px;
+  font-size: 15px;
+}
+.searchVisit blockquote {
+  margin: 0 0 0 8%;
+  background: #dcece1;
+  padding: 12px;
+  border-radius: 12px 12px 0 12px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.searchDetail {
+  padding: clamp(22px, 3vw, 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+}
+#seo-demo button {
+  background: none;
+  border: 0;
+  color: #fff;
+  min-height: 46px;
+  cursor: pointer;
+  padding: 0;
+}
+.searchSteps,
+.searchControls {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.searchSteps button {
+  flex: 1;
+  position: relative;
+  font-size: 14px;
+}
+.searchSteps i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #ffffff35;
+  transform-origin: left;
+}
+.searchSteps [aria-pressed="true"] i {
+  background: #cce8d6;
+}
+.searchCopy h4 {
+  font-size: clamp(27px, 2.5vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 12px 0;
+  text-wrap: balance;
+}
+.searchCopy p {
+  margin: 0;
+}
+#seo-demo .searchControls button {
+  border: var(--line);
+  border-radius: 8px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+#seo-demo .searchControls button:last-child {
+  background: #f4eee2;
+  color: #11231c;
+}
+#seo-demo .searchDisclaimer {
+  font-size: 14px;
+  max-width: 78ch;
+  margin: 18px 0 0;
+}
+@media (max-width: 900px) {
+  .searchStory {
+    grid-template-columns: 1fr;
+  }
+  .searchDetail {
+    gap: 18px;
+  }
+  .searchStage {
+    padding: 22px;
+  }
+  .searchCopy {
+    min-height: 174px;
+  }
+}
+@media (max-width: 550px) {
+  .searchStage {
+    padding: 12px;
+  }
+  .searchWindow {
+    padding: 10px;
+    --pad: 9px;
+    --row: 92px;
+    --bar: 44px;
+  }
+  .searchQuery {
+    font-size: 13px;
+    padding: 0 9px;
+    gap: 6px;
+  }
+  .searchQuery svg {
+    width: 16px;
+  }
+  .searchList {
+    margin-top: 8px;
+  }
+  .searchList span {
+    font-size: 12px;
+  }
+  .searchList strong {
+    font-size: 15px;
+  }
+  .searchList > div {
+    gap: 3px;
+  }
+  .searchDetail {
+    padding: 14px 16px 20px;
+    gap: 14px;
+  }
+  .searchSteps button {
+    font-size: 12px;
+  }
+  .searchSteps {
+    gap: 4px;
+  }
+  .searchVisit strong {
+    font-size: 21px;
+  }
+  .searchVisit span,
+  .searchVisit blockquote {
+    font-size: 13px;
+  }
+  .searchVisit {
+    gap: 6px;
+  }
+  .searchCopy h4 {
+    font-size: 25px;
+    margin: 7px 0;
+  }
+  .workShortcuts {
+    gap: 0;
+  }
+  .workShortcuts a {
+    width: 100%;
+  }
+  #seo-demo .searchControls button {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 365px) {
+  .searchWindow {
+    --row: 105px;
+  }
+  .searchSteps button {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #seo-demo .searchList.risen .northpine { order: -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes searchIn {
+    from {
+      opacity: 0.4;
+      translate: 0 9px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes searchTime {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .searchList > div {
+    transition: transform 0.85s cubic-bezier(0.22, 0.75, 0.2, 1);
+  }
+  .searchCopy,
+  .northpine strong,
+  .searchVisit,
+  .searchVisit blockquote {
+    animation: searchIn 0.5s ease-out both;
+  }
+  .searchVisit blockquote {
+    animation-delay: 0.48s;
+  }
+  #seo-demo[data-running="true"] .searchSteps [aria-pressed="true"] i {
+    animation: searchTime 6.2s linear both;
+  }
+}
